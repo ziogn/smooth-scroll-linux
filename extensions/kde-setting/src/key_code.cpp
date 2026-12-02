@@ -17,15 +17,13 @@ constexpr int X11KeyCodeOffset = 8;
 
 }  // namespace
 
-KeyCodeSource sessionKeyCodeSource(const QString& platformName)
+int evdevKeyCodeFromScanCode(int scanCode)
 {
-  return platformName == QStringLiteral("xcb") ? KeyCodeSource::X11 : KeyCodeSource::Evdev;
-}
-
-int evdevKeyCodeFromScanCode(int scanCode, KeyCodeSource source)
-{
-  const int code = source == KeyCodeSource::X11 ? scanCode - X11KeyCodeOffset : scanCode;
-  // KEY_RESERVED is 0; a real key code fits in one byte on Linux.
+  // Qt reports the X11/XKB key code on every Linux platform plugin, including
+  // Wayland, so the offset is removed unconditionally.
+  const int code = scanCode - X11KeyCodeOffset;
+  // KEY_RESERVED is 0. X11 key codes are 8-bit, so the KCM only binds keys
+  // whose evdev code fits in one byte.
   return code > 0 && code <= 255 ? code : 0;
 }
 
@@ -146,10 +144,9 @@ int evdevKeyCodeForQtKey(int qtKey)
   }
 }
 
-int evdevKeyCodeForEvent(const QKeyEvent& event, KeyCodeSource source)
+int evdevKeyCodeForEvent(const QKeyEvent& event)
 {
-  const int fromScanCode = evdevKeyCodeFromScanCode(static_cast<int>(event.nativeScanCode()),
-                                                    source);
+  const int fromScanCode = evdevKeyCodeFromScanCode(static_cast<int>(event.nativeScanCode()));
   if (fromScanCode > 0)
     return fromScanCode;
   return evdevKeyCodeForQtKey(event.key());

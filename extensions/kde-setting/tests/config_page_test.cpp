@@ -19,6 +19,7 @@
 #include <QPlainTextEdit>
 #include <QListView>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSlider>
@@ -77,16 +78,36 @@ int main(int argc, char** argv)
   qputenv("SMOOTH_SCROLL_SHM",
           directory.filePath(QStringLiteral("smooth-scroll-live-ipc")).toUtf8());
 
-  check(evdevKeyCodeFromScanCode(50, KeyCodeSource::X11) == 42,
+  check(evdevKeyCodeFromScanCode(50) == 42,
         "X11 key code 50 is evdev 42 (Left Shift)");
-  check(evdevKeyCodeFromScanCode(37, KeyCodeSource::X11) == 29,
+  check(evdevKeyCodeFromScanCode(37) == 29,
         "X11 key code 37 is evdev 29 (Left Ctrl)");
-  check(evdevKeyCodeFromScanCode(133, KeyCodeSource::X11) == 125,
+  check(evdevKeyCodeFromScanCode(133) == 125,
         "X11 key code 133 is evdev 125 (Left Meta)");
-  check(evdevKeyCodeFromScanCode(42, KeyCodeSource::Evdev) == 42,
-        "a Wayland scan code is already an evdev code");
-  check(evdevKeyCodeFromScanCode(0, KeyCodeSource::Evdev) == 0,
+  check(evdevKeyCodeFromScanCode(41) == 33,
+        "the X11 key code of f is evdev 33 (KEY_F)");
+  check(evdevKeyCodeFromScanCode(38) == 30,
+        "the X11 key code of a is evdev 30 (KEY_A)");
+  check(evdevKeyCodeFromScanCode(10) == 2,
+        "the X11 key code of 1 is evdev 2 (KEY_1)");
+  check(evdevKeyCodeFromScanCode(111) == 103,
+        "the X11 key code of Up is evdev 103 (KEY_UP)");
+  check(evdevKeyCodeFromScanCode(0) == 0,
         "a missing scan code is rejected");
+  check(evdevKeyCodeFromScanCode(8) == 0,
+        "a scan code below the X11 offset is rejected");
+  check(keyboardKeyLabel(33).contains(QStringLiteral("(33)"))
+            && keyboardKeyLabel(33) != QStringLiteral("33"),
+        "the f key is labelled with its name and evdev code");
+  check(keyboardKeyLabel(30).contains(QStringLiteral("(30)"))
+            && keyboardKeyLabel(30) != QStringLiteral("30"),
+        "the a key is labelled with its name and evdev code");
+  check(keyboardKeyLabel(2).contains(QStringLiteral("(2)"))
+            && keyboardKeyLabel(2) != QStringLiteral("2"),
+        "the 1 key is labelled with its name and evdev code");
+  check(keyboardKeyLabel(103).contains(QStringLiteral("(103)"))
+            && keyboardKeyLabel(103) != QStringLiteral("103"),
+        "the Up key is labelled with its name and evdev code");
   check(evdevKeyCodeForQtKey(Qt::Key_Shift) == 42,
         "the Qt key fallback maps Shift to evdev 42");
   check(evdevKeyCodeForQtKey(Qt::Key_Control) == 29,
@@ -528,10 +549,12 @@ int main(int argc, char** argv)
               && !passthroughKeys->keyText().contains(QStringLiteral("273)")),
           "mouse button codes are not labelled as keyboard keys");
 
-    const int documentedCodes[] = {1,  14, 15, 28, 29, 42, 54, 56, 57, 58, 59, 60,
-                                   61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 87, 88,
-                                   97, 100, 102, 103, 104, 105, 106, 107, 108, 109,
-                                   110, 111, 113, 114, 115, 125, 126};
+    const int documentedCodes[] = {1,   2,   14,  15,  28,  29,  30,  33,  41,  42,
+                                   54,  55,  56,  57,  58,  59,  60,  61,  62,  63,
+                                   64,  65,  66,  67,  68,  69,  70,  86,  87,  88,
+                                   97,  99,  100, 102, 103, 104, 105, 106, 107, 108,
+                                   109, 110, 111, 113, 114, 115, 119, 125, 126, 139,
+                                   183, 185, 194, 224, 248};
     bool everyCodeNamed = true;
     for (int code : documentedCodes)
     {
@@ -601,10 +624,11 @@ int main(int argc, char** argv)
 
     recordBraking->click();
     check(recordBraking->isChecked(), "clicking Record starts a key capture");
-    pressKey(brakingKeys, Qt::Key_F13, 183);
+    pressKey(brakingKeys, Qt::Key_F13, 191);
     check(!recordBraking->isChecked(), "pressing a key ends the key capture");
-    check(brakingKeys->keyText().endsWith(QStringLiteral("183")),
-          "the recorded key code is appended to the list");
+    check(brakingKeys->keyText().endsWith(QStringLiteral("(183)"))
+              && brakingKeys->keyText().contains(QStringLiteral("F13")),
+          "the recorded key is appended with its name and evdev code");
     check(page.isDirty(), "recording a key marks the page dirty");
 
     const QString afterRecord = brakingKeys->keyText();
@@ -628,8 +652,8 @@ int main(int argc, char** argv)
           "losing focus leaves the key list unchanged");
 
     recordBraking->click();
-    pressKey(brakingKeys, Qt::Key_F13, 183);
-    check(brakingKeys->keyText().count(QStringLiteral("183")) == 1,
+    pressKey(brakingKeys, Qt::Key_F13, 191);
+    check(brakingKeys->keyText().count(QStringLiteral("(183)")) == 1,
           "a key that is already bound is not appended twice");
 
     check(page.save(), "the recorded keys are saved");
@@ -640,8 +664,32 @@ int main(int argc, char** argv)
     check(recordedText.contains(QStringLiteral("keyboard_braking_keys = [42, 54, 183]")),
           "the recorded key is saved as an integer array");
 
+    // The daemon reads the list with toml++ and accepts any unsigned code below
+    // KEY_CNT (src/config.cpp:51-69), so the saved array has to hold the evdev
+    // codes as plain integers.
+    const QRegularExpression brakingArray(
+        QStringLiteral("keyboard_braking_keys\\s*=\\s*\\[([^\\]]*)\\]"));
+    const QRegularExpressionMatch brakingMatch = brakingArray.match(recordedText);
+    QList<int> savedCodes;
+    if (brakingMatch.hasMatch())
+    {
+      for (const QString& part : brakingMatch.captured(1).split(QLatin1Char(',')))
+      {
+        bool ok = false;
+        const int code = part.trimmed().toInt(&ok);
+        if (ok)
+          savedCodes.append(code);
+      }
+    }
+    check(savedCodes == QList<int>{42, 54, 183},
+          "the daemon reads the recorded evdev codes from the saved array");
+    bool everyCodeBelowKeyCnt = true;
+    for (int code : savedCodes)
+      everyCodeBelowKeyCnt = everyCodeBelowKeyCnt && code >= 0 && code < 768;
+    check(everyCodeBelowKeyCnt, "every saved code is below KEY_CNT");
+
     removeBraking->click();
-    check(!brakingKeys->keyText().endsWith(QStringLiteral("183")),
+    check(!brakingKeys->keyText().contains(QStringLiteral("(183)")),
           "Remove takes the last key out of the list");
     check(page.save(), "removing a key is saved");
     QFile removedFile(path);
@@ -667,9 +715,10 @@ int main(int argc, char** argv)
     QTest::keyClick(brakingKeys, Qt::Key_Return);
     check(brakingKeys->keyText().isEmpty(), "an empty key list can be committed");
     recordBraking->click();
-    pressKey(brakingKeys, Qt::Key_F15, 185);
-    check(brakingKeys->keyText() == QStringLiteral("185"),
-          "a recorded key fills an empty key list");
+    pressKey(brakingKeys, Qt::Key_F15, 193);
+    check(brakingKeys->keyText().endsWith(QStringLiteral("(185)"))
+              && brakingKeys->keyText().contains(QStringLiteral("F15")),
+          "a recorded key fills an empty key list with its name and evdev code");
     check(page.save(), "a key recorded into an empty list is saved");
     QFile emptyFile(path);
     check(emptyFile.open(QIODevice::ReadOnly | QIODevice::Text),

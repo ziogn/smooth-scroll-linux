@@ -17,7 +17,6 @@
 #include <QDoubleSpinBox>
 #include <QFile>
 #include <QFrame>
-#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QKeyEvent>
 #include <QLabel>
@@ -1340,8 +1339,7 @@ bool ConfigPage::eventFilter(QObject* watched, QEvent* event)
       cancelKeyRecording();
       return true;
     }
-    const int code = evdevKeyCodeForEvent(*keyEvent,
-                                          sessionKeyCodeSource(QGuiApplication::platformName()));
+    const int code = evdevKeyCodeForEvent(*keyEvent);
     if (code <= 0)
     {
       setStatus(i18nd("smooth-scroll-settings",

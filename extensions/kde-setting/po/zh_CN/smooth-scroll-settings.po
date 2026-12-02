@@ -336,11 +336,83 @@ msgstr "额外键(276)"
 msgid "Esc (1)"
 msgstr "Esc(1)"
 
+msgid "1 (2)"
+msgstr "1(2)"
+
+msgid "2 (3)"
+msgstr "2(3)"
+
+msgid "3 (4)"
+msgstr "3(4)"
+
+msgid "4 (5)"
+msgstr "4(5)"
+
+msgid "5 (6)"
+msgstr "5(6)"
+
+msgid "6 (7)"
+msgstr "6(7)"
+
+msgid "7 (8)"
+msgstr "7(8)"
+
+msgid "8 (9)"
+msgstr "8(9)"
+
+msgid "9 (10)"
+msgstr "9(10)"
+
+msgid "0 (11)"
+msgstr "0(11)"
+
+msgid "Minus (12)"
+msgstr "减号(12)"
+
+msgid "Equal (13)"
+msgstr "等号(13)"
+
 msgid "Backspace (14)"
 msgstr "退格(14)"
 
 msgid "Tab (15)"
 msgstr "Tab(15)"
+
+msgid "Q (16)"
+msgstr "Q(16)"
+
+msgid "W (17)"
+msgstr "W(17)"
+
+msgid "E (18)"
+msgstr "E(18)"
+
+msgid "R (19)"
+msgstr "R(19)"
+
+msgid "T (20)"
+msgstr "T(20)"
+
+msgid "Y (21)"
+msgstr "Y(21)"
+
+msgid "U (22)"
+msgstr "U(22)"
+
+msgid "I (23)"
+msgstr "I(23)"
+
+msgid "O (24)"
+msgstr "O(24)"
+
+msgid "P (25)"
+msgstr "P(25)"
+
+msgid "Left Bracket (26)"
+msgstr "左方括号(26)"
+
+msgid "Right Bracket (27)"
+msgstr "右方括号(27)"
 
 msgid "Enter (28)"
 msgstr "回车(28)"
@@ -348,11 +420,83 @@ msgstr "回车(28)"
 msgid "Left Ctrl (29)"
 msgstr "左 Ctrl(29)"
 
+msgid "A (30)"
+msgstr "A(30)"
+
+msgid "S (31)"
+msgstr "S(31)"
+
+msgid "D (32)"
+msgstr "D(32)"
+
+msgid "F (33)"
+msgstr "F(33)"
+
+msgid "G (34)"
+msgstr "G(34)"
+
+msgid "H (35)"
+msgstr "H(35)"
+
+msgid "J (36)"
+msgstr "J(36)"
+
+msgid "K (37)"
+msgstr "K(37)"
+
+msgid "L (38)"
+msgstr "L(38)"
+
+msgid "Semicolon (39)"
+msgstr "分号(39)"
+
+msgid "Apostrophe (40)"
+msgstr "单引号(40)"
+
+msgid "Grave (41)"
+msgstr "反引号(41)"
+
 msgid "Left Shift (42)"
 msgstr "左 Shift(42)"
 
+msgid "Backslash (43)"
+msgstr "反斜杠(43)"
+
+msgid "Z (44)"
+msgstr "Z(44)"
+
+msgid "X (45)"
+msgstr "X(45)"
+
+msgid "C (46)"
+msgstr "C(46)"
+
+msgid "V (47)"
+msgstr "V(47)"
+
+msgid "B (48)"
+msgstr "B(48)"
+
+msgid "N (49)"
+msgstr "N(49)"
+
+msgid "M (50)"
+msgstr "M(50)"
+
+msgid "Comma (51)"
+msgstr "逗号(51)"
+
+msgid "Period (52)"
+msgstr "句号(52)"
+
+msgid "Slash (53)"
+msgstr "斜杠(53)"
+
 msgid "Right Shift (54)"
 msgstr "右 Shift(54)"
+
+msgid "Keypad * (55)"
+msgstr "小键盘 *(55)"
 
 msgid "Left Alt (56)"
 msgstr "左 Alt(56)"
@@ -399,14 +543,65 @@ msgstr "数字锁定(69)"
 msgid "Scroll Lock (70)"
 msgstr "滚动锁定(70)"
 
+msgid "Keypad 7 (71)"
+msgstr "小键盘 7(71)"
+
+msgid "Keypad 8 (72)"
+msgstr "小键盘 8(72)"
+
+msgid "Keypad 9 (73)"
+msgstr "小键盘 9(73)"
+
+msgid "Keypad - (74)"
+msgstr "小键盘 -(74)"
+
+msgid "Keypad 4 (75)"
+msgstr "小键盘 4(75)"
+
+msgid "Keypad 5 (76)"
+msgstr "小键盘 5(76)"
+
+msgid "Keypad 6 (77)"
+msgstr "小键盘 6(77)"
+
+msgid "Keypad + (78)"
+msgstr "小键盘 +(78)"
+
+msgid "Keypad 1 (79)"
+msgstr "小键盘 1(79)"
+
+msgid "Keypad 2 (80)"
+msgstr "小键盘 2(80)"
+
+msgid "Keypad 3 (81)"
+msgstr "小键盘 3(81)"
+
+msgid "Keypad 0 (82)"
+msgstr "小键盘 0(82)"
+
+msgid "Keypad . (83)"
+msgstr "小键盘 .(83)"
+
+msgid "102nd (86)"
+msgstr "102 键(86)"
+
 msgid "F11 (87)"
 msgstr "F11(87)"
 
 msgid "F12 (88)"
 msgstr "F12(88)"
 
+msgid "Keypad Enter (96)"
+msgstr "小键盘回车(96)"
+
 msgid "Right Ctrl (97)"
 msgstr "右 Ctrl(97)"
+
+msgid "Keypad / (98)"
+msgstr "小键盘 /(98)"
+
+msgid "Print Screen (99)"
+msgstr "打印屏幕(99)"
 
 msgid "Right Alt (100)"
 msgstr "右 Alt(100)"
@@ -450,11 +645,182 @@ msgstr "音量减(114)"
 msgid "Volume Up (115)"
 msgstr "音量加(115)"
 
+msgid "Power (116)"
+msgstr "电源(116)"
+
+msgid "Keypad = (117)"
+msgstr "小键盘 =(117)"
+
+msgid "Keypad +/- (118)"
+msgstr "小键盘 +/-(118)"
+
+msgid "Pause (119)"
+msgstr "暂停(119)"
+
+msgid "Keypad , (121)"
+msgstr "小键盘 ,(121)"
+
 msgid "Left Meta (125)"
 msgstr "左 Meta(125)"
 
 msgid "Right Meta (126)"
 msgstr "右 Meta(126)"
+
+msgid "Compose (127)"
+msgstr "Compose(127)"
+
+msgid "Stop (128)"
+msgstr "停止(128)"
+
+msgid "Menu (139)"
+msgstr "菜单(139)"
+
+msgid "Calculator (140)"
+msgstr "计算器(140)"
+
+msgid "Sleep (142)"
+msgstr "睡眠(142)"
+
+msgid "Wake Up (143)"
+msgstr "唤醒(143)"
+
+msgid "WWW (150)"
+msgstr "浏览器(150)"
+
+msgid "Screen Lock (152)"
+msgstr "锁屏(152)"
+
+msgid "Mail (155)"
+msgstr "邮件(155)"
+
+msgid "Back (158)"
+msgstr "后退(158)"
+
+msgid "Forward (159)"
+msgstr "前进(159)"
+
+msgid "Next Song (163)"
+msgstr "下一曲(163)"
+
+msgid "Play/Pause (164)"
+msgstr "播放/暂停(164)"
+
+msgid "Previous Song (165)"
+msgstr "上一曲(165)"
+
+msgid "Stop CD (166)"
+msgstr "停止播放(166)"
+
+msgid "Record (167)"
+msgstr "录制(167)"
+
+msgid "Rewind (168)"
+msgstr "快退(168)"
+
+msgid "Config (171)"
+msgstr "配置(171)"
+
+msgid "Home Page (172)"
+msgstr "主页(172)"
+
+msgid "Refresh (173)"
+msgstr "刷新(173)"
+
+msgid "Exit (174)"
+msgstr "退出(174)"
+
+msgid "Keypad ( (179)"
+msgstr "小键盘 ((179)"
+
+msgid "Keypad ) (180)"
+msgstr "小键盘 )(180)"
+
+msgid "F13 (183)"
+msgstr "F13(183)"
+
+msgid "F14 (184)"
+msgstr "F14(184)"
+
+msgid "F15 (185)"
+msgstr "F15(185)"
+
+msgid "F16 (186)"
+msgstr "F16(186)"
+
+msgid "F17 (187)"
+msgstr "F17(187)"
+
+msgid "F18 (188)"
+msgstr "F18(188)"
+
+msgid "F19 (189)"
+msgstr "F19(189)"
+
+msgid "F20 (190)"
+msgstr "F20(190)"
+
+msgid "F21 (191)"
+msgstr "F21(191)"
+
+msgid "F22 (192)"
+msgstr "F22(192)"
+
+msgid "F23 (193)"
+msgstr "F23(193)"
+
+msgid "F24 (194)"
+msgstr "F24(194)"
+
+msgid "Play CD (200)"
+msgstr "播放 CD(200)"
+
+msgid "Pause CD (201)"
+msgstr "暂停 CD(201)"
+
+msgid "Suspend (205)"
+msgstr "挂起(205)"
+
+msgid "Play (207)"
+msgstr "播放(207)"
+
+msgid "Fast Forward (208)"
+msgstr "快进(208)"
+
+msgid "Camera (212)"
+msgstr "相机(212)"
+
+msgid "Search (217)"
+msgstr "搜索(217)"
+
+msgid "Brightness Down (224)"
+msgstr "亮度减(224)"
+
+msgid "Brightness Up (225)"
+msgstr "亮度加(225)"
+
+msgid "Media (226)"
+msgstr "媒体(226)"
+
+msgid "Keyboard Backlight Toggle (228)"
+msgstr "键盘背光切换(228)"
+
+msgid "Keyboard Backlight Down (229)"
+msgstr "键盘背光减(229)"
+
+msgid "Keyboard Backlight Up (230)"
+msgstr "键盘背光加(230)"
+
+msgid "Bluetooth (237)"
+msgstr "蓝牙(237)"
+
+msgid "WLAN (238)"
+msgstr "无线网络(238)"
+
+msgid "RF Kill (243)"
+msgstr "无线开关(243)"
+
+msgid "Mic Mute (248)"
+msgstr "麦克风静音(248)"
 
 msgid "Live scroll test"
 msgstr "实时滚动测试"
